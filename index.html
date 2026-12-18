@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EdoPayAll — Aplikasi pembayaran tagihan multi-layanan & pengisian pulsa. Bayar PLN, PDAM, Internet, Seminar, SPP, dan pulsa dalam satu tempat.">
+  <meta name="theme-color" content="#0D9488">
+  <title>EdoPayAll — Bayar Semua, Cepat & Aman</title>
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230D9488'/><text x='50' y='68' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>E</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- qrcode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+  <!-- Skip link untuk accessibility -->
+  <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Layout wrapper -->
+  <div class="app-shell">
+
+    <!-- Overlay untuk mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR (desktop focus) -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <img src="assets/img/logo-edopayall.svg" alt="EdoPayAll" class="brand-logo"
+             onerror="this.style.display='none'">
+        <span class="brand-name">EdoPayAll</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard" aria-current="page">
+          <i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span>
+        </a>
+        <a href="#tagihan" class="nav-item" data-view="tagihan">
+          <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i><span>Bayar Tagihan</span>
+        </a>
+        <a href="#spp" class="nav-item" data-view="spp">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Biaya Kuliah</span>
+        </a>
+        <a href="#pulsa" class="nav-item" data-view="pulsa">
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>Pulsa & Paket</span>
+        </a>
+        <a href="#riwayat" class="nav-item" data-view="riwayat">
+          <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Riwayat</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="darkModeToggle" class="btn-icon" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <div class="user-badge" aria-label="Profil pengguna">
+          <div class="avatar" aria-hidden="true">E</div>
+          <div>
+            <div class="user-name">Edo</div>
+            <div class="user-nim">231011401035</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <!-- Mobile menu toggle -->
+          <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn"
+                  aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <h1 id="pageTitle">Beranda</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="balance-pill" aria-label="Saldo simulasi">
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+            <span>Saldo: <strong id="balanceDisplay">Rp1.500.000</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEWS -->
+      <section id="view-dashboard" class="view active" aria-labelledby="pageTitle">
+        <!-- Di-render oleh JS -->
+      </section>
+
+      <section id="view-tagihan" class="view" aria-label="Bayar Tagihan">
+        <!-- Di-render oleh JS -->
+      </section>
+
+      <section id="view-spp" class="view" aria-label="Biaya Kuliah">
+        <!-- Di-render oleh JS -->
+      </section>
+
+      <section id="view-pulsa" class="view" aria-label="Pulsa dan Paket Data">
+        <!-- Di-render oleh JS -->
+      </section>
+
+      <section id="view-riwayat" class="view" aria-label="Riwayat Transaksi">
+        <!-- Di-render oleh JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="loadingText">Memproses...</p>
+  </div>
+
+  <!-- Modal container -->
+  <div id="modalContainer" class="modal-overlay hidden" role="dialog" aria-modal="true"></div>
+  <!-- Scripts (urutan penting!) -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/tagihan.js"></script>
+  <script src="js/spp.js"></script>
+  <script src="js/pulsa.js"></script>
+  <script src="js/riwayat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

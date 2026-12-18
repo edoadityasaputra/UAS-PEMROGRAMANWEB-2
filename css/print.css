@@ -1,0 +1,77 @@
+/* ============================================
+   EdoPayAll - print.css
+   Style khusus cetak struk (window.print())
+   ============================================ */
+
+@media print {
+  /* Sembunyikan semua elemen kecuali struk */
+  body * {
+    visibility: hidden;
+  }
+
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+  }
+
+  .receipt-print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 80mm; /* ukuran struk thermal */
+    margin: 0 auto;
+    padding: 16px;
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  /* Reset background & shadow untuk cetak */
+  .receipt-print .card,
+  .receipt-print .receipt {
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Sembunyikan tombol aksi saat cetak */
+  .no-print,
+  .btn,
+  .modal-close,
+  .sidebar,
+  .topbar,
+  .toast-container,
+  .loading-overlay {
+    display: none !important;
+  }
+
+  /* Pastikan teks hitam */
+  .receipt-print h2,
+  .receipt-print h3,
+  .receipt-print p,
+  .receipt-print span,
+  .receipt-print td,
+  .receipt-print th {
+    color: #000 !important;
+  }
+
+  /* Garis pemisah struk */
+  .receipt-print .receipt-header {
+    border-bottom: 1px dashed #000 !important;
+  }
+
+  .receipt-print .receipt-total {
+    border-top: 1px dashed #000 !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 10mm;
+    size: auto;
+  }
+}
