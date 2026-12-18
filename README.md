@@ -68,7 +68,7 @@ Tidak perlu instalasi atau server lokal. Koneksi internet diperlukan untuk memua
 
 **10. Beli pulsa — ringkasan pembelian dan metode pembayaran**
 
-![10. Beli pulsa: ringkasan pembelian dan pilihan metode pembayaran](screenshots/desktop/10%20CEK%20BELI%20PULSA.png)
+![10. Beli pulsa: ringkasan pembelian dan pilihan metode pembayaran](screenshots/desktop/CEK-BELI-PULSA.png)
 
 **11. Riwayat transaksi — pencarian, filter, dan statistik pengeluaran**
 
